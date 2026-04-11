@@ -3,150 +3,184 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Seif Designs | سيف بدوي</title>
+<title>سيف بدوي | Portfolio</title>
 
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
 
 <style>
+:root {
+    --bg-dark:#050509;
+    --bg-card:#0d1117;
+    --neon-blue:#00f2fe;
+    --text-main:#fff;
+    --text-muted:#8b949e;
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+
 body{
-    margin:0;
-    font-family:'Cairo',sans-serif;
-    background:#0a0a0a;
+    background:var(--bg-dark);
     color:white;
+    font-family:'Cairo';
 }
 
-/* Header */
+/* HEADER */
 header{
-    padding:20px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:15px 5%;
+    background:#050509;
+}
+
+.logo-s{
+    font-size:2rem;
+    color:var(--neon-blue);
+}
+
+/* HERO */
+.hero{
     text-align:center;
-    color:#d4af37;
-    font-size:22px;
-    font-weight:bold;
+    padding:60px 20px;
 }
+.hero span{color:var(--neon-blue)}
 
-/* Gallery */
-.gallery{
+/* GRID */
+.portfolio-grid{
     display:grid;
-    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
-    gap:15px;
-    padding:20px;
+    grid-template-columns:repeat(auto-fill,minmax(250px,1fr));
+    gap:20px;
+    padding:40px;
 }
 
-.card{
-    background:#111;
-    padding:10px;
+.project-card{
+    background:var(--bg-card);
     border-radius:10px;
-}
-
-.card img{
-    width:100%;
-    border-radius:10px;
-}
-
-/* Admin */
-.admin{
-    background:#111;
-    padding:20px;
-    margin:20px;
-    border-radius:10px;
-}
-
-input,button{
-    width:100%;
-    padding:10px;
-    margin-top:10px;
-    border:none;
-    border-radius:5px;
-}
-
-button{
-    background:#d4af37;
-    font-weight:bold;
+    overflow:hidden;
     cursor:pointer;
+    transition:.3s;
 }
+.project-card:hover{
+    transform:translateY(-10px);
+    box-shadow:0 0 20px var(--neon-blue);
+}
+.project-img{
+    width:100%;
+    height:200px;
+    object-fit:cover;
+}
+
+/* SOCIAL */
+.social-btn{
+    padding:10px 20px;
+    border:1px solid var(--neon-blue);
+    border-radius:20px;
+    color:var(--neon-blue);
+    text-decoration:none;
+}
+.social-btn:hover{
+    background:var(--neon-blue);
+    color:black;
+}
+
+/* MODAL */
+.modal{
+    display:none;
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,.9);
+    justify-content:center;
+    align-items:center;
+}
+.modal.active{display:flex}
+
 </style>
 </head>
 
 <body>
 
-<header>SEIF DESIGNS | سيف بدوي</header>
+<header>
+    <div class="logo-s">S</div>
+    <button onclick="toggleLogin()">دخول</button>
+</header>
 
-<!-- 🔥 ADMIN PANEL -->
-<div class="admin">
-<h3>لوحة التحكم (أدمن)</h3>
+<section class="hero">
+    <h1>إبداع <span>بلا حدود</span></h1>
+</section>
 
-<input type="text" id="title" placeholder="اسم التصميم">
-<input type="file" id="image">
+<!-- المشاريع -->
+<div class="portfolio-grid" id="grid"></div>
 
-<button onclick="uploadDesign()">رفع التصميم</button>
+<!-- التواصل -->
+<section style="text-align:center; padding:40px;">
+    <h2>تواصل معايا</h2><br>
+
+    <a href="https://wa.me/2010XXXXXXX" target="_blank" class="social-btn">واتساب</a>
+    <a href="#" class="social-btn">فيسبوك</a>
+    <a href="#" class="social-btn">انستجرام</a>
+</section>
+
+<!-- LOGIN -->
+<div class="modal" id="loginModal">
+    <div style="background:#111;padding:30px;border-radius:10px;">
+        <h3>تسجيل الدخول</h3><br>
+
+        <button onclick="loginWithGoogle()" style="padding:10px 20px;cursor:pointer;">
+            دخول بجوجل
+        </button><br><br>
+
+        <button onclick="toggleLogin()">إغلاق</button>
+    </div>
 </div>
 
-<!-- 🔥 GALLERY -->
-<div class="gallery" id="gallery"></div>
+<script>
+const projects = [
+    {title:"مشروع 1", img:"images/1.jpg"},
+    {title:"مشروع 2", img:"images/2.jpg"},
+    {title:"مشروع 3", img:"images/3.jpg"},
+];
+
+const grid = document.getElementById("grid");
+
+grid.innerHTML = projects.map(p=>`
+<div class="project-card" onclick="contact('${p.title}')">
+    <img src="${p.img}" class="project-img">
+    <div style="padding:10px">${p.title}</div>
+</div>
+`).join("");
+
+function contact(title){
+    const msg = `السلام عليكم، مهتم بمشروع: ${title}`;
+    window.open(`https://wa.me/2010XXXXXXX?text=${encodeURIComponent(msg)}`);
+}
+
+function toggleLogin(){
+    document.getElementById("loginModal").classList.toggle("active");
+}
+</script>
 
 <!-- Firebase -->
 <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-storage.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js"></script>
 
 <script>
-// 🔥 Firebase Config (حط بياناتك هنا)
 const firebaseConfig = {
-    apiKey: "YOUR_API_KEY",
-    authDomain: "YOUR_PROJECT.firebaseapp.com",
-    projectId: "YOUR_PROJECT_ID",
-    storageBucket: "YOUR_PROJECT.appspot.com",
-    messagingSenderId: "XXXX",
-    appId: "XXXX"
+  apiKey: "YOUR_KEY",
+  authDomain: "YOUR_DOMAIN",
+  projectId: "YOUR_ID",
 };
 
 firebase.initializeApp(firebaseConfig);
+const auth = firebase.auth();
 
-const db = firebase.firestore();
-const storage = firebase.storage();
-
-/* 🔥 Upload */
-function uploadDesign(){
-    let file = document.getElementById("image").files[0];
-    let title = document.getElementById("title").value;
-
-    if(!file || !title){
-        alert("املأ البيانات");
-        return;
-    }
-
-    let ref = storage.ref("designs/" + file.name);
-
-    ref.put(file).then(()=>{
-        ref.getDownloadURL().then(url=>{
-            db.collection("designs").add({
-                title:title,
-                image:url,
-                time:Date.now()
-            });
-
-            alert("تم الرفع بنجاح 🔥");
-        });
+function loginWithGoogle(){
+    const provider = new firebase.auth.GoogleAuthProvider();
+    auth.signInWithPopup(provider)
+    .then(res=>{
+        alert("أهلاً " + res.user.displayName);
     });
 }
-
-/* 🔥 Load Designs */
-db.collection("designs").orderBy("time","desc")
-.onSnapshot(snapshot=>{
-    let gallery = document.getElementById("gallery");
-    gallery.innerHTML = "";
-
-    snapshot.forEach(doc=>{
-        let data = doc.data();
-
-        gallery.innerHTML += `
-        <div class="card">
-            <img src="${data.image}">
-            <p>${data.title}</p>
-        </div>
-        `;
-    });
-});
 </script>
 
 </body>
